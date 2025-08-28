@@ -1,0 +1,23 @@
+name: Create Cherry Pick PR (PoC)
+on:
+  workflow_dispatch:
+    inputs:
+      branch_name:
+        description: "Target branch (vulnerable if unquoted)"
+        required: true
+        default: "main"
+
+jobs:
+  poc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Vulnerable step using unquoted input
+        shell: bash
+        run: |
+          BRANCH=${{ github.event.inputs.branch_name }}
+          echo "About to checkout: $BRANCH"
+          git checkout $BRANCH
+          echo "Done."
